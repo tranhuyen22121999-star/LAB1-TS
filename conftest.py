@@ -8,7 +8,6 @@ Các test không phụ thuộc vào đường dẫn file trên máy, nên dùng 
    Nhờ cấu trúc đã biết trước, ta kiểm tra được kết quả mong đợi của ACF, phân rã, outlier.
 2. Dùng seed cố định để kết quả test luôn tái lập.
 """
-
 import numpy as np
 import pandas as pd
 import pytest
