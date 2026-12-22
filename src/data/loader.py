@@ -9,3 +9,65 @@ Chuẩn hóa theo yêu cầu đề bài (Bài tập thực hành chương 2 - B�
    rolling window) làm việc đúng trên chuỗi đều đặn theo thời gian.
 4. Trả về pandas Series để mọi module khác dùng chung một định dạng dữ liệu.
 """
+from pathlib import Path
+from typing import Union
+
+import pandas as pd
+
+from configs.settings import (
+    AIRPASSENGERS_FILE,
+    DATE_COLUMN,
+    FREQUENCY,
+    VALUE_COLUMN,
+)
+
+PathLike = Union[str, Path]
+
+
+def load_series(
+    file_path: PathLike = AIRPASSENGERS_FILE,
+    date_col: str = DATE_COLUMN,
+    value_col: str = VALUE_COLUMN,
+    freq: str = FREQUENCY,
+) -> pd.Series:
+    """Đọc CSV và trả về pandas Series có DatetimeIndex theo tháng.
+
+    Dữ liệu gốc chỉ được đọc, không chỉnh sửa trực tiếp. Hàm hỗ trợ file
+    AirPassengers phổ biến có hai cột ``Month`` và ``#Passengers``.
+    Có thể truyền tên cột khác nếu CSV của nhóm dùng tên khác.
+    """
+    file_path = Path(file_path)
+    if not file_path.exists():
+        raise FileNotFoundError(f"Không tìm thấy file dữ liệu: {file_path}")
+
+    df = pd.read_csv(file_path)
+    if date_col not in df.columns:
+        raise ValueError(
+            f"Không tìm thấy cột thời gian '{date_col}'. "
+            f"Các cột hiện có: {list(df.columns)}"
+        )
+    if value_col not in df.columns:
+        raise ValueError(
+            f"Không tìm thấy cột giá trị '{value_col}'. "
+            f"Các cột hiện có: {list(df.columns)}"
+        )
+
+    dates = pd.to_datetime(df[date_col], errors="coerce")
+    values = pd.to_numeric(df[value_col], errors="coerce")
+
+    if dates.isna().any():
+        raise ValueError("Cột thời gian có giá trị không thể chuyển sang datetime.")
+    if values.isna().any():
+        raise ValueError("Cột dữ liệu có giá trị rỗng hoặc không phải dạng số.")
+
+    series = pd.Series(values.to_numpy(), index=dates, name=value_col)
+    series = series.sort_index()
+
+    if series.index.has_duplicates:
+        raise ValueError("Dữ liệu có tháng bị trùng lặp.")
+
+    # Chuẩn hóa index về đầu tháng và gắn tần suất tháng.
+    series.index = series.index.to_period("M").to_timestamp(how="start")
+    series = series.asfreq(freq)
+    series.index.name = date_col
+    return series
