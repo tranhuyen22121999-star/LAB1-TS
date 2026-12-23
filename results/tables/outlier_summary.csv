@@ -1,0 +1,4 @@
+Phương pháp,Số lượng outlier
+Z-score (toàn cục),0
+IQR (toàn cục),0
+Rolling mean/std,23

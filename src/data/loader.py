@@ -32,9 +32,9 @@ def load_series(
 ) -> pd.Series:
     """Đọc CSV và trả về pandas Series có DatetimeIndex theo tháng.
 
-    Dữ liệu gốc chỉ được đọc, không chỉnh sửa trực tiếp. Hàm hỗ trợ file
-    AirPassengers phổ biến có hai cột ``Month`` và ``#Passengers``.
-    Có thể truyền tên cột khác nếu CSV của nhóm dùng tên khác.
+    Dữ liệu gốc chỉ được đọc, không chỉnh sửa. Tên cột mặc định lấy từ
+    configs/settings.py (``date``, ``value``). Nếu CSV dùng tên khác, ví dụ
+    ``Month`` và ``#Passengers``, truyền qua ``date_col`` và ``value_col``.
     """
     file_path = Path(file_path)
     if not file_path.exists():
