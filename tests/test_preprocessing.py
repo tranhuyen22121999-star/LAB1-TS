@@ -15,6 +15,7 @@ import pandas as pd
 import pytest
 
 from src.preprocessing.missing_values import (
+    count_missing,
     fill_ffill,
     fill_interpolate,
     inject_missing,
@@ -135,3 +136,11 @@ def test_clean_series_no_false_positives_zscore_iqr(clean_trend_series: pd.Serie
 
     assert res_z.sum() == 0
     assert res_iqr.sum() == 0
+
+
+def test_count_missing(clean_trend_series: pd.Series):
+    s_na = clean_trend_series.copy()
+    s_na.iloc[[3, 7]] = np.nan
+
+    assert count_missing(clean_trend_series) == 0
+    assert count_missing(s_na) == 2
