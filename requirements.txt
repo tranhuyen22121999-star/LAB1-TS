@@ -1,7 +1,18 @@
-numpy
-pandas
-matplotlib
-seaborn
-statsmodels
-pytest
-jupyter
+# Core data processing
+numpy>=1.24,<3.0
+pandas>=2.0,<4.0
+scipy>=1.10
+
+# Visualization
+matplotlib>=3.7
+seaborn>=0.13
+
+# Time-series analysis
+statsmodels>=0.14
+
+# Testing
+pytest>=7.4
+
+# Notebook environment
+jupyter>=1.0
+ipykernel>=6.25
