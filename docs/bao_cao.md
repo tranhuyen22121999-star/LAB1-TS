@@ -258,13 +258,15 @@ Nhóm sử dụng hai phương pháp xử lý Missing Values:
 | IQR | 0 |
 | Rolling Mean/Std | 23 |
 *Bảng 5.3. Kết quả phát hiện điểm ngoại lai.*
-
 - Kết quả cho thấy Z-score và IQR không phát hiện điểm ngoại lai nào, trong khi Rolling Mean/Std đánh dấu 23 quan sát có dấu hiệu bất thường.
+
+![Outlier Detection](../results/figures/05_outliers.png)
+*Hình 5.2. Kết quả phát hiện điểm ngoại lai bằng phương pháp Z-score, IQR và Rolling Mean/Std.*
 - Các điểm được đánh dấu tập trung nhiều vào tháng 7 và tháng 8, trùng với thời điểm cao điểm mùa vụ của chuỗi AirPassengers.
 - Do đó, những giá trị này không nhất thiết là dữ liệu sai lệch mà có thể xuất phát từ đặc điểm mùa vụ và xu hướng tăng trưởng.
 - Cần xem xét bối cảnh của chuỗi trước khi quyết định loại bỏ hoặc điều chỉnh các quan sát được đánh dấu.
 
-- ### 5.4. Đánh giá chất lượng dữ liệu
+### 5.4. Đánh giá chất lượng dữ liệu
 Nhìn chung, dữ liệu AirPassengers có chất lượng tốt, đầy đủ 144 quan sát và không có giá trị thiếu trong chuỗi gốc.
 - Việc giả lập Missing Values giúp đánh giá hiệu quả của các phương pháp xử lý dữ liệu thiếu. Trong thử nghiệm này, Interpolation cho kết quả tốt hơn Forward-fill dựa trên MAE.
 - Bên cạnh đó, việc kết hợp các phương pháp phát hiện Outliers giúp nhận diện những biến động cần được xem xét mà không làm mất đi các đặc điểm xu hướng và mùa vụ quan trọng.
