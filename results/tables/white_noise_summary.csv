@@ -1,0 +1,3 @@
+series,n_obs,nlags,fraction_outside_ci,lb_stat,lb_pvalue,reject_h0
+White noise,1000,40,0.025,38.006628747514924,0.560305373301657,False
+AirPassengers,144,40,1.0,1912.3755964546094,0.0,True
