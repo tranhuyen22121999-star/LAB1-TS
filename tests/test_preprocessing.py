@@ -42,10 +42,8 @@ def series_with_outlier(clean_trend_series: pd.Series) -> pd.Series:
     s.iloc[25] = 1000.0
     return s
 
-
-# ==============================================================================
 # 1. Nhóm kiểm thử tạo missing (inject_missing)
-# ==============================================================================
+
 def test_inject_missing_ratio_and_immutability(clean_trend_series: pd.Series):
     original = clean_trend_series.copy()
     frac = 0.1
@@ -68,10 +66,8 @@ def test_inject_missing_keeps_first_point(clean_trend_series: pd.Series):
 
     assert pd.notna(s_na.iloc[0])
 
-
-# ==============================================================================
 # 2. Nhóm kiểm thử xử lý missing (Forward-fill và Interpolation)
-# ==============================================================================
+
 def test_fill_methods_remove_all_nans_and_keep_existing(
     clean_trend_series: pd.Series,
 ):
@@ -89,10 +85,8 @@ def test_fill_methods_remove_all_nans_and_keep_existing(
     pd.testing.assert_series_equal(s_ffill[valid_mask], s_na[valid_mask])
     pd.testing.assert_series_equal(s_interp[valid_mask], s_na[valid_mask])
 
-
-# ==============================================================================
 # 3. Nhóm kiểm thử chất lượng xử lý
-# ==============================================================================
+
 def test_interpolation_better_than_ffill_on_trend(clean_trend_series: pd.Series):
     s_na = clean_trend_series.copy()
     missing_idx = [5, 10, 15, 25, 35]
@@ -106,10 +100,8 @@ def test_interpolation_better_than_ffill_on_trend(clean_trend_series: pd.Series)
 
     assert mae_interp < mae_ffill
 
-
-# ==============================================================================
 # 4. Nhóm kiểm thử phát hiện outliers (Z-score, IQR, Rolling)
-# ==============================================================================
+
 @pytest.mark.parametrize(
     "func,kwargs",
     [
